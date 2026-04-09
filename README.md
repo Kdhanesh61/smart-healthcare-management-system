@@ -54,7 +54,8 @@ npm start
 
 ## 📷 Screenshots
 
-*(Add your project screenshots here)*
+<img width="1920" height="1020" alt="HMS - Admin Dashboard - Google Chrome 09-04-2026 16_24_34" src="https://github.com/user-attachments/assets/01a361d0-6e49-4c21-baf3-a8a5d604a1bd" />
+
 
 ---
 
@@ -69,13 +70,13 @@ npm start
 
 ## 👨‍💻 Author
 
-* Your Name
+* Your Name: Dhanesh
 
 ---
 
 ## 📬 Contact
 
-* Email: [your-email@example.com](mailto:your-email@example.com)
+* Email: dhaneshkorrakuti192@gmail.com
 
 ---
 
