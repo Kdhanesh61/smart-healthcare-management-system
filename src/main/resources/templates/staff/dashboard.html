@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Staff Dashboard - HMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <h2 class="text-center mb-4">👨‍⚕️ Staff Dashboard - IPD Ward</h2>
+    <p class="text-center text-muted">Morning Shift • IPD Block • Bed 10-20</p>
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5>Patients Under Your Care Today</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Bed No</th>
+                        <th>Patient Name</th>
+                        <th>Condition</th>
+                        <th>Last Check</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>12</td>
+                        <td>Ramesh Kumar</td>
+                        <td>Stable</td>
+                        <td>8:30 AM</td>
+                        <td><button class="btn btn-sm btn-success">Update Vitals</button></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Sunita Devi</td>
+                        <td>Post-Surgery</td>
+                        <td>9:15 AM</td>
+                        <td><button class="btn btn-sm btn-success">Update Record</button></td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>Amit Sharma</td>
+                        <td>Fever</td>
+                        <td>7:45 AM</td>
+                        <td><button class="btn btn-sm btn-success">Update Vitals</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a th:href="@{/logout}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<div th:fragment="content">
+    <h2 class="mb-4">+ Add New Department</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div th:if="${success}" class="alert alert-success">
+                        <strong>Success!</strong> <span th:text="${success}"></span>
+                    </div>
+
+                    <form th:action="@{/departments/add}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Department Name</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="4"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/departments" class="btn btn-secondary me-2">Cancel</a>
+                            <button type="submit" class="btn btn-success">Save Department</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

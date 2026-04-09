@@ -1,0 +1,27 @@
+<div th:fragment="content">
+    <h2 class="mb-4">Add Blood Stock</h2>
+    <div class="card shadow">
+        <div class="card-body">
+            <form th:action="@{/bloodbank/add}" method="post">
+                <div class="mb-3">
+                    <label>Blood Group</label>
+                    <select class="form-select" name="bloodGroup" required>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Units Available</label>
+                    <input type="number" class="form-control" name="units" required>
+                </div>
+                <button type="submit" class="btn btn-danger">Add Stock</button>
+            </form>
+        </div>
+    </div>
+</div>

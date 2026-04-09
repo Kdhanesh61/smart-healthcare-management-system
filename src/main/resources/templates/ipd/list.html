@@ -1,0 +1,30 @@
+<div th:fragment="content">
+    <h2 class="mb-4">🛏️ IPD - In Patient Department</h2>
+    
+    <div class="d-flex justify-content-between mb-4">
+        <h4>Currently Admitted Patients</h4>
+        <a href="/ipd/admit" class="btn btn-primary">+ Admit New Patient</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>IPD No</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Department</th>
+                    <th>Admission Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${ipdPatients == null or ipdPatients.isEmpty()}">
+                    <td colspan="8" class="text-center py-5 text-muted">No patients admitted in IPD yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

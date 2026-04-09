@@ -1,0 +1,21 @@
+<nav th:fragment="sidebar" class="col-md-3 col-lg-2 bg-light sidebar">
+    <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a th:href="@{/dashboard}" class="nav-link active">🏠 Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/reception/appointment}" class="nav-link">📅 Book Appointment</a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/patients/list}" class="nav-link">👥 All Patients</a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/change-password}" class="nav-link">🔑 Change Password</a>
+            </li>
+            <li class="nav-item mt-4">
+                <a th:href="@{/logout}" class="nav-link text-danger fw-bold">🚪 Logout</a>
+            </li>
+        </ul>
+    </div>
+</nav>

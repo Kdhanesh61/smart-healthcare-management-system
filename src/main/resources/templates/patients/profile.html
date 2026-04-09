@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Profile & History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<a href="/patient/notifications" class="btn btn-outline-info mb-3">View Notifications</a>
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h2>Welcome, <span th:text="${patient.user.fullName}"></span></h2>
+
+    <!-- Personal Details -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5>My Details</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Age:</strong> <span th:text="${patient.age}"></span></p>
+            <p><strong>Gender:</strong> <span th:text="${patient.gender}"></span></p>
+            <p><strong>Blood Group:</strong> <span th:text="${patient.bloodGroup}"></span></p>
+            <p><strong>Address:</strong> <span th:text="${patient.address}"></span></p>
+            <p><strong>Phone:</strong> <span th:text="${patient.user.phone}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${patient.user.email}"></span></p>
+        </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            <h5>My Appointments</h5>
+        </div>
+        <div class="card-body">
+            <div th:if="${appointments.isEmpty()}" class="alert alert-info">No appointments yet.</div>
+            <table th:unless="${appointments.isEmpty()}" class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Date/Time</th>
+                    <th>Doctor</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="appt : ${appointments}">
+                    <td th:text="${appt.appointmentTime}"></td>
+                    <td th:text="${appt.doctor.user.fullName}"></td>
+                    <td th:text="${appt.reason}"></td>
+                    <td th:text="${appt.status}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Prescriptions -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5>My Prescriptions</h5>
+        </div>
+        <div class="card-body">
+            <div th:if="${prescriptions.isEmpty()}" class="alert alert-info">No prescriptions yet.</div>
+            <div th:each="pres : ${prescriptions}">
+                <p><strong>From Appointment:</strong> <span th:text="${pres.examination.appointment.appointmentTime}"></span></p>
+                <p><strong>Medicines:</strong> <span th:text="${pres.medicines}"></span></p>
+                <p><strong>Notes:</strong> <span th:text="${pres.notes}"></span></p>
+                <hr>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bills -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5>My Bills & Payments</h5>
+        </div>
+        <div class="card-body">
+            <div th:if="${bills.isEmpty()}" class="alert alert-info">No bills yet.</div>
+            <table th:unless="${bills.isEmpty()}" class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Bill ID</th>
+                    <th>Total (₹)</th>
+                    <th>Pending (₹)</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="bill : ${bills}">
+                    <td th:text="${bill.id}"></td>
+                    <td th:text="${bill.totalAmount}"></td>
+                    <td th:text="${bill.pendingAmount}"></td>
+                    <td th:text="${bill.status}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Lab Reports -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h5>My Lab Reports</h5>
+        </div>
+        <div class="card-body">
+            <div th:if="${labReports.isEmpty()}" class="alert alert-info">No lab reports yet.</div>
+            <div th:each="report : ${labReports}">
+                <p><strong>Order ID:</strong> <span th:text="${report.id}"></span> - Status: <span th:text="${report.status}"></span></p>
+                <ul>
+                    <li th:each="item : ${report.items}">
+                        <strong th:text="${item.labTest.name}"></strong>:
+                        <span th:if="${item.isReported}" th:text="${item.resultValue}"></span>
+                        <span th:unless="${item.isReported}">Pending</span>
+                    </li>
+                </ul>
+                <hr>
+            </div>
+        </div>
+    </div>
+
+    <!-- IPD Admissions -->
+    <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5>My Hospital Admissions (IPD)</h5>
+        </div>
+        <div class="card-body">
+            <div th:if="${admissions.isEmpty()}" class="alert alert-info">No admissions recorded.</div>
+            <div th:each="adm : ${admissions}">
+                <p><strong>Admitted:</strong> <span th:text="${adm.admissionDate}"></span></p>
+                <p><strong>Ward/Bed:</strong> <span th:text="${adm.bed.ward.name} + ' - ' + ${adm.bed.bedNumber}"></span></p>
+                <p><strong>Status:</strong> <span th:text="${adm.status}"></span></p>
+                <p th:if="${adm.dischargeDate != null}"><strong>Discharged:</strong> <span th:text="${adm.dischargeDate}"></span></p>
+                <hr>
+            </div>
+        </div>
+    </div>
+
+    <a href="/patient/book-appointment" class="btn btn-primary btn-lg mt-3">Book New Appointment</a>
+</div>
+
+</body>
+</html>

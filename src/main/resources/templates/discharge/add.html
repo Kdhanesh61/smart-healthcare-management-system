@@ -1,0 +1,29 @@
+<div th:fragment="content">
+    <h2 class="mb-4">Discharge Patient</h2>
+    <div class="card shadow">
+        <div class="card-body">
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <form th:action="@{/discharge/add}" method="post">
+                <div class="mb-3">
+                    <label>Patient ID / Name</label>
+                    <input type="text" class="form-control" name="patientName" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Admission Date</label>
+                        <input type="date" class="form-control" name="admissionDate">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label>Discharge Date</label>
+                        <input type="date" class="form-control" name="dischargeDate" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label>Discharge Reason</label>
+                    <textarea class="form-control" name="reason" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger">Discharge Patient</button>
+            </form>
+        </div>
+    </div>
+</div>

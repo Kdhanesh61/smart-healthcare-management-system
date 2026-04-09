@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment - Hospital Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" /> <!-- optional -->
+</head>
+<body>
+    <h1>Book Appointment</h1>
+    <p>Welcome to Appointment Booking Section</p>
+    
+    <!-- You can add form later -->
+    <form th:action="@{/staff/book-appointment}" method="post">
+        <!-- Add your form fields here -->
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <a th:href="@{/}">Go Back to Home</a>
+</body>
+</html>

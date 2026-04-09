@@ -1,0 +1,22 @@
+<div th:fragment="content">
+    <h2 class="mb-4">💊 Pharmacy Sales</h2>
+    <a href="/pharmacy/sell" class="btn btn-success mb-3">+ Sell Medicine</a>
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Bill No</th>
+                <th>Patient Name</th>
+                <th>Medicine</th>
+                <th>Quantity</th>
+                <th>Total Amount</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${sales == null or sales.isEmpty()}">
+                <td colspan="6" class="text-center py-4">No sales recorded yet.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

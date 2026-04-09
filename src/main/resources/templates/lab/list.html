@@ -1,0 +1,22 @@
+<div th:fragment="content">
+    <h2 class="mb-4">🧪 Laboratory Tests</h2>
+    <a href="/lab/new-test" class="btn btn-success mb-3">+ New Lab Test</a>
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Test ID</th>
+                <th>Patient Name</th>
+                <th>Test Name</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${labTests == null or labTests.isEmpty()}">
+                <td colspan="6" class="text-center py-4">No lab tests requested yet.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

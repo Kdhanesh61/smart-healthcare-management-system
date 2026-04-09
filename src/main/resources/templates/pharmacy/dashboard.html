@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Dashboard - HMS</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .card:hover { transform: translateY(-6px); }
+        .stat-card { text-align: center; padding: 25px 15px; }
+        .main-content { background-color: #f8f9fa; min-height: 100vh; }
+        .search-bar { border-radius: 50px; padding: 14px 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 bg-dark text-white min-vh-100 p-3">
+            <div class="d-flex align-items-center mb-4">
+                <h3 class="text-white mb-0"><strong>HMS</strong></h3>
+            </div>
+            <h5 class="text-light mb-4">Pharmacy Portal</h5>
+
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2">
+                    <a th:href="@{/pharmacy/dashboard}" class="nav-link text-white active">
+                        <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a th:href="@{/pharmacy/prescriptions}" class="nav-link text-white">
+                        <i class="fas fa-prescription me-2"></i> Prescriptions
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a th:href="@{/pharmacy/medicine-stock}" class="nav-link text-white">
+                        <i class="fas fa-pills me-2"></i> Medicine Stock
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a th:href="@{/pharmacy/billing}" class="nav-link text-white">
+                        <i class="fas fa-file-invoice me-2"></i> Billing
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a th:href="@{/pharmacy/sales}" class="nav-link text-white">
+                        <i class="fas fa-cash-register me-2"></i> Sales & Reports
+                    </a>
+                </li>
+                <hr class="bg-light">
+                <li class="nav-item">
+                    <a th:href="@{/logout}" class="nav-link text-danger">
+                        <i class="fas fa-sign-out-alt me-2"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4 main-content">
+
+            <!-- Top Bar -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Welcome to Pharmacy</h2>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-success px-3 py-2" th:text="${user != null} ? ${user.role} : 'PHARMACY'"></span>
+                    <strong th:text="${user != null} ? ${user.fullName} : 'Pharmacist'"></strong>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="input-group mb-4" style="max-width: 500px;">
+                <input type="text" class="form-control search-bar" placeholder="Search medicine or patient...">
+                <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="card stat-card text-white bg-primary">
+                        <h5>Today's Sales</h5>
+                        <h2>₹15,680</h2>
+                        <small>42 bills generated</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card text-white bg-warning">
+                        <h5>Pending Prescriptions</h5>
+                        <h2>19</h2>
+                        <a href="#" class="btn btn-light btn-sm mt-2">Process</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card text-white bg-danger">
+                        <h5>Low Stock Items</h5>
+                        <h2>11</h2>
+                        <a href="#" class="btn btn-light btn-sm mt-2">Re-order</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card stat-card text-white bg-info">
+                        <h5>Patients Served</h5>
+                        <h2>38</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Quick Billing / Cart -->
+                <div class="col-lg-7">
+                    <div class="card p-4">
+                        <h5><i class="fas fa-shopping-cart"></i> Quick Billing</h5>
+                        <hr>
+                        <div class="cart-item d-flex justify-content-between align-items-center p-3 bg-light mb-3">
+                            <div>Paracetamol 500mg (Strip)</div>
+                            <div>₹45 × 2 = <strong>₹90</strong></div>
+                        </div>
+                        <div class="cart-item d-flex justify-content-between align-items-center p-3 bg-light mb-3">
+                            <div>Amoxicillin 250mg</div>
+                            <div>₹120 × 1 = <strong>₹120</strong></div>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold fs-5">
+                            <span>Total Amount</span>
+                            <span class="text-success">₹210</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="btn btn-success w-100 py-3">Generate Tax Bill & Print</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="col-lg-5">
+                    <div class="card p-4 h-100">
+                        <h5>Quick Actions</h5>
+                        <div class="d-grid gap-3 mt-4">
+                            <a href="#" class="btn btn-outline-primary py-3">
+                                <i class="fas fa-prescription"></i> New Prescription Entry
+                            </a>
+                            <a href="#" class="btn btn-outline-success py-3">
+                                <i class="fas fa-pills"></i> Add Medicine Stock
+                            </a>
+                            <a href="#" class="btn btn-outline-info py-3">
+                                <i class="fas fa-file-invoice"></i> View Today's Bills
+                            </a>
+                            <a href="#" class="btn btn-outline-warning py-3">
+                                <i class="fas fa-exclamation-triangle"></i> Low Stock Alert
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

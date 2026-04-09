@@ -1,0 +1,19 @@
+<div th:fragment="content">
+    <h2 class="mb-4">🩸 Blood Bank Management</h2>
+    <a href="/bloodbank/add" class="btn btn-danger mb-3">+ Add Blood Stock</a>
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Blood Group</th>
+                <th>Units Available</th>
+                <th>Last Updated</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${stocks == null or stocks.isEmpty()}">
+                <td colspan="4" class="text-center py-4">No blood stock records found.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

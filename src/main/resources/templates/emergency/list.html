@@ -1,0 +1,21 @@
+<div th:fragment="content">
+    <h2 class="mb-4">🚨 Emergency Cases</h2>
+    <a href="/emergency/register" class="btn btn-danger mb-3">+ Register Emergency Case</a>
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Case ID</th>
+                <th>Patient Name</th>
+                <th>Condition</th>
+                <th>Arrival Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${emergencies == null or emergencies.isEmpty()}">
+                <td colspan="5" class="text-center py-4">No emergency cases registered.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

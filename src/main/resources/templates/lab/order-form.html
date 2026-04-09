@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Lab Tests</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Order Lab Tests for Appointment #<span th:text="${appointment.id}"></span></h2>
+    <p>Patient: <span th:text="${appointment.patient.user.fullName}"></span></p>
+
+    <form th:action="@{/lab/order/{id}(id=${appointment.id})}" method="post">
+        <table class="table table-striped">
+            <thead><tr><th>Select</th><th>Test Name</th><th>Category</th><th>Price (₹)</th></tr></thead>
+            <tbody>
+            <tr th:each="test : ${labTests}">
+                <td><input type="checkbox" name="testIds" th:value="${test.id}"></td>
+                <td th:text="${test.name}"></td>
+                <td th:text="${test.category}"></td>
+                <td th:text="${test.price}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <button type="submit" class="btn btn-primary">Place Lab Order</button>
+    </form>
+</div>
+</body>
+</html>

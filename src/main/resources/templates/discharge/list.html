@@ -1,0 +1,21 @@
+<div th:fragment="content">
+    <h2 class="mb-4">🏥 Patient Discharge Management</h2>
+    <a href="/discharge/add" class="btn btn-success mb-3">+ New Discharge</a>
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient ID</th>
+                <th>Patient Name</th>
+                <th>Admission Date</th>
+                <th>Discharge Date</th>
+                <th>Reason</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${discharges == null or discharges.isEmpty()}">
+                <td colspan="6" class="text-center py-4">No discharge records found</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

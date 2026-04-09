@@ -1,0 +1,21 @@
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🏥 Department Management</h2>
+        <a href="/departments/add" class="btn btn-success">+ Add New Department</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3" th:each="dept : ${departments}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 th:text="${dept.name}"></h5>
+                    <p th:text="${dept.description}"></p>
+                    <button class="btn btn-primary btn-sm">Manage</button>
+                </div>
+            </div>
+        </div>
+        <div th:if="${departments == null or departments.isEmpty()}" class="col-12 text-center py-5 text-muted">
+            No departments found yet.
+        </div>
+    </div>
+</div>
